@@ -241,35 +241,25 @@ p {
   }
 }
 
-/* drop banner */
-.drop-banner {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  font-size: 1rem;
-  background-color: var(--paper-deep);
-  margin-top: var(--nav-height);
-  padding: 1rem 0;
+/* nav : 현재 페이지 밑줄 (NavList 의 .nav-item.active) */
+.nav-item a {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.25rem;
 }
-.drop-banner p {
-  display: flex;
-  align-items: center;
-  margin: 0.4rem;
+.nav-item a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
 }
-.homepage {
-  display: flex;
-}
-.homepage a {
-  display: flex;
-  margin: 0 1rem;
-  text-decoration: underline;
-  color: var(--ink);
-  align-items: center;
-}
-.homepage img,
-.drop-banner img {
-  width: 2rem;
-  margin: 1rem;
+.nav-item.active a::after,
+.nav-item a:hover::after {
+  transform: scaleX(1);
 }
