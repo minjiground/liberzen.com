@@ -1,4 +1,4 @@
-import { CURRENT_YEAR } from './collections';
+import { CURRENT_YEAR } from './years.js';
 
 export const NAV_LINKS = [
   { text: 'home', url: '/' },

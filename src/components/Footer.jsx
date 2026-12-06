@@ -9,35 +9,43 @@ const Footer = () => {
         <div className="cols">
           <div className="col">
             <span className="eyebrow">Visit</span>
-            <p className="kr">{CONTACT.address}</p>
-            <p className="kr">{CONTACT.hours}</p>
+            <div className="items">
+              <p className="kr">{CONTACT.address}</p>
+              <p className="kr">{CONTACT.hours}</p>
+            </div>
           </div>
           <div className="col">
             <span className="eyebrow">Contact</span>
-            <a href={`mailto:${CONTACT.email}`} aria-label={`이메일 ${CONTACT.email}`}>
-              {CONTACT.email}
-            </a>
-            <a href={`tel:${CONTACT.phone}`} aria-label={`전화 ${CONTACT.phone}`}>
-              {CONTACT.phone}
-            </a>
+            <div className="items">
+              <a href={`mailto:${CONTACT.email}`} aria-label={`이메일 ${CONTACT.email}`}>
+                {CONTACT.email}
+              </a>
+              <a href={`tel:${CONTACT.phone}`} aria-label={`전화 ${CONTACT.phone}`}>
+                {CONTACT.phone}
+              </a>
+            </div>
           </div>
           <div className="col">
             <span className="eyebrow">Follow</span>
-            <a target="_blank" rel="noopener noreferrer" href={SOCIAL.instagram}>
-              Instagram
-            </a>
-            <a rel="noopener noreferrer" target="_blank" href={SOCIAL.facebook}>
-              Facebook
-            </a>
+            <div className="items inline">
+              <a target="_blank" rel="noopener noreferrer" href={SOCIAL.instagram}>
+                Instagram
+              </a>
+              <a rel="noopener noreferrer" target="_blank" href={SOCIAL.facebook}>
+                Facebook
+              </a>
+            </div>
           </div>
           <div className="col">
             <span className="eyebrow">Explore</span>
-            {/* 대문자로 표기해 상단 내비게이션 링크와 구분 */}
-            {NAV_LINKS.slice(1).map(({ text, url }) => (
-              <Link key={url} to={url}>
-                {text.charAt(0).toUpperCase() + text.slice(1)}
-              </Link>
-            ))}
+            <div className="items inline">
+              {/* 대문자로 표기해 상단 내비게이션 링크와 구분 */}
+              {NAV_LINKS.slice(1).map(({ text, url }) => (
+                <Link key={url} to={url}>
+                  {text.charAt(0).toUpperCase() + text.slice(1)}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
         <div className="wordmark" aria-hidden="true">
@@ -58,15 +66,27 @@ const Wrapper = styled.footer`
   padding: clamp(4rem, 8vw, 6rem) 0 2rem;
   .cols {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem 1.5rem;
   }
   .col {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    &:last-child {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  }
+  .items {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    .eyebrow {
-      margin-bottom: 0.75rem;
+    gap: 0.4rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    &.inline {
+      flex-direction: row;
+      flex-wrap: wrap;
+      column-gap: 1.25rem;
     }
     p {
       margin: 0;
@@ -101,9 +121,21 @@ const Wrapper = styled.footer`
     text-transform: uppercase;
     color: var(--stone);
   }
-  @media (min-width: 992px) {
+  @media (min-width: 768px) {
     .cols {
       grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .col,
+    .col:last-child {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding: 0;
+      border: none;
+    }
+    .items.inline {
+      flex-direction: column;
     }
   }
 `;

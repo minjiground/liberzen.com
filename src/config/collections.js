@@ -2,10 +2,11 @@
 // 매년 새 컬렉션 공개 시 할 일 (README "연간 업데이트" 참고)
 //   1. Airtable에 연도 이름의 테이블 추가 (필드: month, img)
 //   2. src/assets/covers/<연도>.jpg 대표 이미지 추가
-//   3. 아래 CURRENT_YEAR 값을 올리기
+//   3. src/config/years.js 의 CURRENT_YEAR 값을 올리기
 // ───────────────────────────────────────────────────────────────
-export const CURRENT_YEAR = 2025;
-export const FIRST_YEAR = 2013;
+import { CURRENT_YEAR, FIRST_YEAR } from './years.js';
+
+export { CURRENT_YEAR, FIRST_YEAR };
 
 // 최신 연도부터 내림차순
 export const YEARS = Array.from(
@@ -20,7 +21,7 @@ const coverModules = import.meta.glob('../assets/covers/*.{jpg,jpeg,png,webp}', 
   eager: true,
   import: 'default',
 });
-const COVERS = Object.fromEntries(
+export const COVERS = Object.fromEntries(
   Object.entries(coverModules).map(([path, src]) => [
     Number(path.match(/(\d{4})\.\w+$/)[1]),
     src,

@@ -55,7 +55,8 @@ airtable 계정 참고 : kmt000529@gmail.com
 ### 연간 업데이트 (새 컬렉션 공개)
 1. Airtable에 연도 이름의 테이블 추가 (예: `2026`, 필드 `month`, `img`)
 2. 대표 이미지를 `src/assets/covers/2026.jpg`로 추가
-3. [src/config/collections.js](src/config/collections.js)의 `CURRENT_YEAR`를 `2026`으로 변경
+3. [src/config/years.js](src/config/years.js)의 `CURRENT_YEAR`를 `2026`으로 변경
+4. (선택) 카카오톡 등 공유 미리보기 이미지를 `public/og/shop-2026.jpg`(1200×630)로 추가. 없으면 기본 공유 이미지를 사용
 
 메뉴, 연도 목록, 메인 컬렉션 카드, "All Collections" 링크는 모두 자동으로 따라갑니다.
 

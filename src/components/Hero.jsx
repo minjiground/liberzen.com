@@ -16,15 +16,23 @@ const Hero = () => {
           </h2>
         </header>
         <blockquote className="manifesto kr">
+          {/* chunk: 의미 덩어리 중간에서 줄이 바뀌지 않도록 묶음
+              desk: 데스크톱에서만 쓰는 줄바꿈 (모바일은 덩어리 단위로 자연스럽게 흐름) */}
           <p className="lead">
-            어떤 디자인, 어떤 패턴, 어떤 원단이든
-            <br />
-            리버젠식으로 <strong>자르고, 박고, 다듬습니다.</strong>
+            <span className="chunk">어떤 디자인, 어떤 패턴,</span>{' '}
+            <span className="chunk">어떤 원단이든</span>{' '}
+            <br className="desk" />
+            <span className="chunk">리버젠식으로</span>{' '}
+            <strong className="chunk">자르고, 박고, 다듬습니다.</strong>
           </p>
           <p className="sub">
-            유행을 좇기보다 오래 곁에 두고 입을 수 있는 옷,
-            <br />
-            입는 사람마다의 <strong>다움</strong>이 드러나는 옷을 만듭니다.
+            <span className="chunk">유행을 좇기보다</span>{' '}
+            <span className="chunk">오래 곁에 두고 입을 수 있는 옷,</span>{' '}
+            <br className="desk" />
+            <span className="chunk">입는 사람마다의</span>{' '}
+            <span className="chunk">
+              <strong>다움</strong>이 드러나는 옷을 만듭니다.
+            </span>
           </p>
           <cite className="eyebrow">— Liberzen</cite>
         </blockquote>
@@ -64,6 +72,9 @@ const Wrapper = styled.section`
     padding-left: 1.75rem;
     border-left: 1px solid var(--accent);
     word-break: keep-all;
+    .chunk {
+      white-space: nowrap;
+    }
     strong {
       font-weight: 400;
       color: var(--ink);
@@ -105,8 +116,18 @@ const Wrapper = styled.section`
     aspect-ratio: 5 / 4;
   }
   @media (max-width: 575px) {
-    .manifesto br {
-      display: none;
+    .manifesto {
+      padding-left: 1.25rem;
+      .desk {
+        display: none;
+      }
+      .lead {
+        font-size: clamp(1.05rem, 5.2vw, 1.25rem);
+        line-height: 1.85;
+      }
+      .sub {
+        line-height: 1.9;
+      }
     }
   }
   @media (min-width: 992px) {
