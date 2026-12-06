@@ -11,10 +11,11 @@ Liberzen은 자유로운 정신을 추구하는 브랜드로, 화려한 패션�
 September 14, 2021 → December 29, 2021
 
 ## 사용한 기술 스택
-- React
-- Javascript
-- Styled-Component
-- Serverless 아키텍처
+- React 19 + Vite
+- React Router
+- styled-components
+- Netlify Functions (Airtable 프록시)
+- Vitest + Testing Library
 
 ## 담당한 파트
 - React를 이용한 웹 애플리케이션 개발
@@ -33,3 +34,43 @@ September 14, 2021 → December 29, 2021
 프로젝트 진행 중 배운 교훈으로는 리더십 교체, 비판 및 피드백 수용, 타협과 협력 능력 향상이 있었습니다.
 
 airtable 계정 참고 : kmt000529@gmail.com
+
+---
+
+## 운영 가이드
+
+### 구조
+```
+브라우저 ──> /api/collection/:year (Netlify Function) ──> Airtable
+```
+- Airtable 토큰은 Netlify 함수([netlify/functions/collection.mjs](netlify/functions/collection.mjs))에만 있고, 브라우저 번들에는 들어가지 않습니다.
+- 함수 응답은 Netlify CDN에 30분 캐시됩니다 (Airtable 첨부파일 URL이 약 2시간 뒤 만료되기 때문에 그보다 짧게 설정).
+
+### Netlify 환경변수
+| 이름 | 설명 |
+|---|---|
+| `AIRTABLE_TOKEN` | Airtable Personal Access Token. **scope는 `data.records:read`만, base는 리버젠 base 하나만** 허용 |
+| `AIRTABLE_BASE_ID` | (선택) 기본값 `app1szHXcA5oPa7Pk` |
+
+### 연간 업데이트 (새 컬렉션 공개)
+1. Airtable에 연도 이름의 테이블 추가 (예: `2026`, 필드 `month`, `img`)
+2. 대표 이미지를 `src/assets/covers/2026.jpg`로 추가
+3. [src/config/collections.js](src/config/collections.js)의 `CURRENT_YEAR`를 `2026`으로 변경
+
+메뉴, 연도 목록, 메인 컬렉션 카드, "All Collections" 링크는 모두 자동으로 따라갑니다.
+
+### 로컬 개발
+```bash
+npm install
+npm run dev      # /api 요청은 배포된 www.liberzen.com으로 프록시 (토큰 불필요)
+npm test         # 테스트
+npm run build    # dist/ 생성
+```
+로컬에서 함수까지 직접 돌리려면 `.env`에 `AIRTABLE_TOKEN`을 넣고 `npx netlify-cli dev`를 사용합니다.
+
+### 동영상 교체 시
+홈 영상은 첫 화면에서 바로 재생되므로 1~2MB 이하를 권장합니다.
+```bash
+ffmpeg -i input.mp4 -vf "scale=1280:-2" -c:v libx264 -crf 28 -preset slow \
+  -c:a aac -b:a 96k -movflags +faststart src/assets/liberzen.mp4
+```
