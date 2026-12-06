@@ -1,37 +1,42 @@
-import React, { useRef} from 'react';
-import {Link} from 'react-router-dom';
+import { useRef, useState } from 'react';
+import { Link } from 'react-router';
 import styled from 'styled-components';
+import { VscUnmute, VscMute } from 'react-icons/vsc';
 import HeroVideo from '../assets/liberzen.mp4';
-import {useGlobalContext} from '../context/AppContext';
-import {VscUnmute, VscMute} from 'react-icons/vsc';
+import HeroPoster from '../assets/liberzen-poster.jpg';
 
 const Video = () => {
-  const {handleVolume, muted} = useGlobalContext();
-  const soundRef = useRef();
+  const videoRef = useRef(null);
+  const [muted, setMuted] = useState(true);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  };
+
   return (
     <Wrapper className="section-center">
       <article className="img-container">
         <video
           className="video-content"
           src={HeroVideo}
+          poster={HeroPoster}
           playsInline
-          muted={muted}
-          autoPlay={true}
+          muted
+          autoPlay
           loop
-          ref={soundRef}
+          ref={videoRef}
         />
-        <div onClick={() => handleVolume(soundRef.current)} className="sound">
+        <button type="button" onClick={toggleSound} className="sound" aria-label={muted ? '소리 켜기' : '소리 끄기'}>
           {muted ? (
             <VscMute className="mute-icon" />
           ) : (
             <VscUnmute className="mute-icon" />
           )}
-        </div>
+        </button>
       </article>
       <article className="content">
-        {/* <h1>
-          LIBERZEN <br />
-        </h1> */}
         <div className="underline" />
         <p>
           Any Designs, <br />
@@ -65,6 +70,8 @@ const Wrapper = styled.section`
     position: absolute;
     transform: translate(20%, -300%);
     padding: 10px;
+    background: none;
+    border: none;
     font-size: 1.4rem;
     color: white;
     cursor: pointer;
@@ -103,7 +110,7 @@ const Wrapper = styled.section`
     width: 8rem;
     height: 0.25rem;
     margin-bottom: 1.25rem;
-    background: var(--back-dark);
+    background: black;
   }
 
   p {
@@ -147,7 +154,7 @@ const Wrapper = styled.section`
       width: 100%;
       height: 550px;
       position: relative;
-      border-radius: var(—radius);
+      border-radius: var(--radius);
       display: block;
       object-fit: cover;
     }
@@ -157,7 +164,7 @@ const Wrapper = styled.section`
       left: 0;
       width: 250px;
       transform: translateX(-50%);
-      border-radius: var(—radius);
+      border-radius: var(--radius);
     }
     .sound {
       transform: translate(20%, -180%);

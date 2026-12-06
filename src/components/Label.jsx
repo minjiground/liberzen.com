@@ -1,4 +1,3 @@
-import React from 'react';
 import styled from 'styled-components';
 import logoWhite from '../assets/logo-white.png';
 import logoBlack from '../assets/logo-black.png';
@@ -8,19 +7,19 @@ const Label = () => {
     <Wrapper>
       <div className="section-center featured">
         <div className="logo-info">
-          <img src={logoBlack} alt="gold-logo" />
+          <img src={logoBlack} alt="리버젠 블랙 라벨" loading="lazy" />
           <div className="logo-desc">
             <h4>Black </h4>
           </div>
         </div>
         <div className="logo-info">
-          <img src={logoWhite} alt="gold-logo" />
+          <img src={logoWhite} alt="리버젠 화이트 라벨" loading="lazy" />
           <div className="logo-desc">
             <h4>White </h4>
           </div>
         </div>
         <div className="logo-info">
-          <img src={logoBeige} alt="black-logo" />
+          <img src={logoBeige} alt="리버젠 베이지 라벨" loading="lazy" />
           <div className="logo-desc">
             <h4>Beige </h4>
           </div>

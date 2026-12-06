@@ -1,6 +1,6 @@
-import React from 'react';
 import styled from 'styled-components';
 import video from '../assets/liberzen2.mp4';
+import poster from '../assets/liberzen2-poster.jpg';
 
 const Story = () => {
   return (
@@ -10,9 +10,10 @@ const Story = () => {
           <video
             className="video-content"
             src={video}
+            poster={poster}
             playsInline
-            muted={true}
-            autoPlay={true}
+            muted
+            autoPlay
             loop
           />
         </article>
@@ -110,7 +111,7 @@ const Wrapper = styled.section`
       width: 100%;
       height: 550px;
       position: relative;
-      border-radius: var(—radius);
+      border-radius: var(--radius);
       display: block;
       object-fit: cover;
     }
@@ -120,7 +121,7 @@ const Wrapper = styled.section`
       left: 0;
       width: 250px;
       transform: translateX(-50%);
-      border-radius: var(—radius);
+      border-radius: var(--radius);
     }
   }
 `;

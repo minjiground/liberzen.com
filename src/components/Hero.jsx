@@ -1,7 +1,6 @@
-import React from 'react';
 import styled from 'styled-components';
-import fasion1 from '../assets/fashion1.jpg';
-import fasion2 from '../assets/fashion2.jpg';
+import fashion1 from '../assets/fashion1.jpg';
+import fashion2 from '../assets/fashion2.jpg';
 
 const Hero = () => {
   return (
@@ -9,8 +8,8 @@ const Hero = () => {
       <article className="content">
       </article>
       <article className="img-container">
-        <img src={fasion1} alt="nice table" className="main-img" />
-        <img src={fasion2} alt="person working" className="accent-img" />
+        <img src={fashion1} alt="리버젠 의상 화보" className="main-img" loading="lazy" />
+        <img src={fashion2} alt="리버젠 의상 디테일" className="accent-img" loading="lazy" />
       </article>
     </Wrapper>
   );
@@ -99,7 +98,7 @@ const Wrapper = styled.section`
       left: 0;
       width: 250px;
       transform: translateX(-50%);
-      border-radius: var(—radius);
+      border-radius: var(--radius);
     }
     .img-container::before {
       content: '';
@@ -109,7 +108,7 @@ const Wrapper = styled.section`
       background: black;
       bottom: 0%;
       left: -8%;
-      border-radius: var(—radius);
+      border-radius: var(--radius);
     }
   }
 `;
