@@ -68,6 +68,8 @@ const Wrapper = styled.section`
     position: relative;
   }
   .sound {
+    /* button은 인라인 요소라 block으로 지정해야 기존 div와 같은 위치에 놓임 */
+    display: block;
     position: absolute;
     transform: translate(20%, -300%);
     padding: 10px;
