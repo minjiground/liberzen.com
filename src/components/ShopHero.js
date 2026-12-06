@@ -7,31 +7,24 @@ const ShopHero = () => {
   return (
     <Wrapper>
       <div className="section-center">
-        <h3> {pathname && pathname.substring(6, 10)} Collections</h3>
-        <div className="underline" />
+        <span className="eyebrow">Collections</span>
+        <h1>
+          {pathname && pathname.substring(6, 10)} <em>Collection</em>
+        </h1>
       </div>
     </Wrapper>
   );
 };
 
 const Wrapper = styled.section`
-  background: #f4f3ee;
-  width: 100%;
-  min-height: 15vh;
-  display: flex;
-  align-items: center;
-  color: black;
-
-  h3 {
-    margin: 1.5rem 0;
-  }
-  a {
-    color: black;
-    padding: 0.5rem;
-    transition: var(--transition);
-  }
-  a:hover {
-    transform: scale(1.09);
+  background: var(--paper);
+  padding: calc(var(--nav-height) + clamp(3rem, 7vw, 5rem)) 0
+    clamp(2.5rem, 5vw, 4rem);
+  h1 {
+    margin: 1.25rem 0 0;
+    em {
+      font-style: italic;
+    }
   }
 `;
 

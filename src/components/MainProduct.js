@@ -1,80 +1,61 @@
 import React from 'react';
 import styled from 'styled-components';
-import {FaSearch} from 'react-icons/fa';
 import {Link} from 'react-router-dom';
 
-const MainProduct = ({src, year, title}) => {
+const MainProduct = ({src, year, title, index}) => {
   return (
     <Wrapper>
-      <div className="container">
-        <img src={src} alt={title} />
-        <Link to={`/shop/${year}`} className="link">
-          <FaSearch />
-        </Link>
-      </div>
-      <footer>
-        <h5>{year} collections </h5>
-      </footer>
+      <Link to={`/shop/${year}`}>
+        <div className="container">
+          <img src={src} alt={`${year} collection ${title}`} loading="lazy" />
+        </div>
+        <footer>
+          <span className="num">{String(index + 1).padStart(2, '0')}</span>
+          <h5>{year} Collection</h5>
+          <span className="view link-line">View</span>
+        </footer>
+      </Link>
     </Wrapper>
   );
 };
 
 const Wrapper = styled.article`
   .container {
-    position: relative;
-    background: var(--clr-black);
-    border-radius: var(--radius);
-    transition: all 300ms linear;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--paper-deep);
   }
-
   img {
     width: 100%;
-    display: block;
+    height: 100%;
     object-fit: cover;
-    border-radius: var(--radius);
-    transition: var(--transition);
+    transition: transform 1.6s var(--ease);
   }
-  .link {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: black;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    transition: var(--transition);
-    opacity: 0;
-    cursor: pointer;
-    svg {
-      font-size: 1.25rem;
-      color: var(--clr-white);
-    }
-  }
-  .container:hover img {
-    opacity: 0.5;
-  }
-  .container:hover .link {
-    opacity: 1;
+  a:hover img {
+    transform: scale(1.04);
   }
   footer {
-    margin-top: 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 1.25rem;
   }
-  footer h5,
-  footer p {
-    margin-bottom: 0;
-    font-weight: 400;
+  .num {
+    font-size: 0.6875rem;
+    letter-spacing: var(--tracking);
+    color: var(--stone);
   }
-
-  footer p {
-    color: var(--clr-primary-5);
-    letter-spacing: var(--spacing);
+  h5 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .view::after {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  a:hover .view::after {
+    transform: scaleX(1);
   }
 `;
 export default MainProduct;

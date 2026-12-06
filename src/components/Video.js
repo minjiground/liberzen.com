@@ -1,167 +1,211 @@
-import React, { useRef} from 'react';
+import React, {useRef} from 'react';
 import {Link} from 'react-router-dom';
 import styled from 'styled-components';
-import HeroVideo from '../assets/liberzen.mp4';
+import HeroVideo from '../assets/hero.mp4';
+import HeroPoster from '../assets/hero-poster.jpg';
 import {useGlobalContext} from '../context/AppContext';
-import {VscUnmute, VscMute} from 'react-icons/vsc';
 
 const Video = () => {
   const {handleVolume, muted} = useGlobalContext();
   const soundRef = useRef();
   return (
-    <Wrapper className="section-center">
-      <article className="img-container">
-        <video
-          className="video-content"
-          src={HeroVideo}
-          playsInline
-          muted={muted}
-          autoPlay={true}
-          loop
-          ref={soundRef}
-        />
-        <div onClick={() => handleVolume(soundRef.current)} className="sound">
-          {muted ? (
-            <VscMute className="mute-icon" />
-          ) : (
-            <VscUnmute className="mute-icon" />
-          )}
-        </div>
-      </article>
-      <article className="content">
-        {/* <h1>
-          LIBERZEN <br />
-        </h1> */}
-        <div className="underline" />
-        <p>
-          Any Designs, <br />
-          Any Patterns, <br />
-          Any Fabrics, <br />
-          이를<br /> 
-          리버젠식으로 <br />
-          자르고, 박고, 다듬어 <br />
-          저마다의 다움으로.
-        </p>
-        <Link to="/contact" className="btn hero-btn">
-          contact us
+    <Wrapper>
+      <video
+        className="video-content"
+        src={HeroVideo}
+        poster={HeroPoster}
+        playsInline
+        muted={muted}
+        autoPlay={true}
+        loop
+        preload="auto"
+        ref={soundRef}
+      />
+      <div className="veil" />
+
+      <div className="hero-content">
+        <span className="eyebrow rise d1">Seoul — Since 2001</span>
+        <h1 className="hero-title rise d2">LIBERZEN</h1>
+        <p className="hero-sub rise d3">Honestly, Freely, Truthfully.</p>
+        <Link to="/shop/2025" className="link-line rise d4">
+          Discover the 2025 Collection
         </Link>
-      </article>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => handleVolume(soundRef.current)}
+        className="sound rise d4"
+        aria-label={muted ? 'Sound on' : 'Sound off'}
+      >
+        <span className={`bars ${muted ? '' : 'playing'}`}>
+          <i />
+          <i />
+          <i />
+        </span>
+        Sound {muted ? 'Off' : 'On'}
+      </button>
+
+      <div className="scroll-cue" aria-hidden="true">
+        <span />
+      </div>
     </Wrapper>
   );
 };
+
 const Wrapper = styled.section`
-  margin-top: 3rem;
-  min-height: 80vh;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
+
   .video-content {
-    max-width: 100%;
-    max-height: 100%;
-    box-shadow: -3px 7px 42px -1px rgba(0, 0, 0, 0.69);
-    -webkit-box-shadow: -3px 7px 42px -1px rgba(0, 0, 0, 0.69);
-    -moz-box-shadow: -3px 7px 42px -1px rgba(0, 0, 0, 0.69);
-    border-radius: 10px;
-    position: relative;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    animation: settle 2.4s var(--ease) both;
   }
+  @keyframes settle {
+    from {
+      transform: scale(1.08);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  .veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0) 45%,
+        rgba(0, 0, 0, 0.55) 100%
+      ),
+      rgba(0, 0, 0, 0.12);
+  }
+
+  .hero-content {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: clamp(3.5rem, 9vh, 6rem);
+    .eyebrow {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+  .hero-title {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: clamp(2.75rem, 11vw, 10rem);
+    letter-spacing: 0.32em;
+    margin: 1rem -0.32em 0.75rem 0;
+    line-height: 1;
+  }
+  .hero-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    margin-bottom: 2rem;
+  }
+
+  .rise {
+    opacity: 0;
+    animation: rise 1.4s var(--ease) forwards;
+  }
+  .d1 {
+    animation-delay: 0.6s;
+  }
+  .d2 {
+    animation-delay: 0.8s;
+  }
+  .d3 {
+    animation-delay: 1s;
+  }
+  .d4 {
+    animation-delay: 1.2s;
+  }
+
   .sound {
     position: absolute;
-    transform: translate(20%, -300%);
-    padding: 10px;
-    font-size: 1.4rem;
-    color: white;
+    right: var(--gutter);
+    bottom: clamp(3.5rem, 9vh, 6rem);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: transparent;
+    border: none;
+    color: var(--white);
     cursor: pointer;
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: var(--tracking);
+    text-transform: uppercase;
   }
-  .mute-icon {
-    transition: all 0.3s linear;
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+    i {
+      width: 1px;
+      height: 3px;
+      background: currentColor;
+    }
+    &.playing i {
+      animation: eq 0.9s ease-in-out infinite alternate;
+    }
+    &.playing i:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+    &.playing i:nth-child(3) {
+      animation-delay: 0.6s;
+    }
   }
-  .sound:hover .mute-icon {
-    color: black;
-    transform: scale(1.1);
-    cursor: pointer;
-  }
-  .main-img {
-    width: 100%;
-    height: 240px;
-  }
-
-  .accent-img {
-    display: none;
-  }
-  .img-container {
-    width: 100%;
-    display: block;
-    margin-bottom: 4rem;
-  }
-  .content {
-    width: 100%;
-    height: 50%;
-    h1{
-      margin:0;
-      font-size:1rem;
+  @keyframes eq {
+    from {
+      height: 2px;
+    }
+    to {
+      height: 10px;
     }
   }
 
-  .underline {
-    width: 8rem;
-    height: 0.25rem;
-    margin-bottom: 1.25rem;
-    background: var(--back-dark);
-  }
-
-  p {
-    line-height: 2;
-    max-width: 45em;
-    margin-bottom: 2rem;
-    color: black;
-    font-size: 1rem;
-  }
-  @media (min-width: 992px) {
-    margin-top: 0rem;
-    height: calc(100vh - 5rem);
-    grid-template-columns: 2fr 1fr;
-    gap: 8rem;
-    display: grid;
-    place-items: center;
-    h1 {
-      margin-bottom: 2rem;
-    }
-    p {
-      font-size: 1.25rem;
-    }
-    .hero-btn {
-      width: 70%;
-      padding: 0.5rem 1.5rem;
-      font-size: 1rem;
-    }
-    .content {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .img-container {
-      width: 40vw;
-      height: 80%;
-      display: flex;
-      align-items: center;
-      position: relative;
-    }
-    .main-img {
-      width: 100%;
-      height: 550px;
-      position: relative;
-      border-radius: var(—radius);
-      display: block;
-      object-fit: cover;
-    }
-    .accent-img {
+  .scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 1px;
+    height: 2.75rem;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.25);
+    span {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 250px;
-      transform: translateX(-50%);
-      border-radius: var(—radius);
+      inset: 0;
+      background: var(--white);
+      animation: cue 2.2s var(--ease) infinite;
     }
+  }
+  @keyframes cue {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  @media (max-width: 767px) {
     .sound {
-      transform: translate(20%, -180%);
-      font-size: 2rem;
+      bottom: auto;
+      top: calc(var(--nav-height) + 0.5rem);
     }
   }
 `;

@@ -1,126 +1,68 @@
 import React from 'react';
 import styled from 'styled-components';
-import video from '../assets/liberzen2.mp4';
+import video from '../assets/story.mp4';
+import poster from '../assets/story-poster.jpg';
 
 const Story = () => {
   return (
-    <main className="story-main">
-      <Wrapper className="page section section-center">
-        <article className="img-container">
-          <video
-            className="video-content"
-            src={video}
-            playsInline
-            muted={true}
-            autoPlay={true}
-            loop
-          />
-        </article>
-        <article className="content">
-          <p>
-            Life Is More Beautiful
-            <br />
-            <span> With Liberzen. </span>
-          </p>
-        </article>
-      </Wrapper>
-    </main>
+    <Wrapper>
+      <video
+        className="video-content"
+        src={video}
+        poster={poster}
+        playsInline
+        muted={true}
+        autoPlay={true}
+        loop
+      />
+      <div className="veil" />
+      <div className="content section-center">
+        <p>
+          Life is more beautiful
+          <br />
+          <em>with Liberzen.</em>
+        </p>
+      </div>
+    </Wrapper>
   );
 };
 
 const Wrapper = styled.section`
-  margin-top: 3rem;
-  min-height: 80vh;
-  .main-img {
-    width: 100%;
-    height: 240px;
-  }
+  position: relative;
+  height: 90vh;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
   .video-content {
-    max-width: 100%;
-    max-height: 100%;
-    box-shadow: -3px 7px 42px -1px rgba(0, 0, 0, 0.69);
-    -webkit-box-shadow: -3px 7px 42px -1px rgba(0, 0, 0, 0.69);
-    -moz-box-shadow: -3px 7px 42px -1px rgba(0, 0, 0, 0.69);
-    border-radius: 10px;
-  }
-  .accent-img {
-    display: none;
-  }
-  .img-container {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    display: block;
-    position: relative;
-    margin-bottom: 4rem;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+  .veil {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
   }
   .content {
-    width: 100%;
-    height: 50%;
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
   }
-
-  .underline {
-    width: 8rem;
-    height: 0.25rem;
-    background: black;
-  }
-
   p {
-    line-height: 2;
-    max-width: 45em;
-    margin: 2rem 0;
-    color: black;
-    font-size: 1rem;
-
-    span {
-      font-size: 1.5rem;
-      font-weight: bold;
-      letter-spacing: 0.2rem;
-    }
-  }
-  @media (min-width: 992px) {
-    margin-top: 0rem;
-    height: calc(100vh - 5rem);
-    grid-template-columns: 2fr 1fr;
-    gap: 8rem;
-    display: grid;
-    place-items: center;
-    h1 {
-      margin-bottom: 2rem;
-    }
-    p {
-      font-size: 1.25rem;
-    }
-    .hero-btn {
-      width: 70%;
-      padding: 0.5rem 1.5rem;
-      font-size: 1rem;
-    }
-    .content {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .img-container {
-      width: 40vw;
-      height: 80%;
-      display: flex;
-      align-items: center;
-      position: relative;
-    }
-    .main-img {
-      width: 100%;
-      height: 550px;
-      position: relative;
-      border-radius: var(—radius);
-      display: block;
-      object-fit: cover;
-    }
-    .accent-img {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 250px;
-      transform: translateX(-50%);
-      border-radius: var(—radius);
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    line-height: 1.15;
+    em {
+      font-style: italic;
     }
   }
 `;

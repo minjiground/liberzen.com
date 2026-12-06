@@ -8,16 +8,14 @@ const Shop = () => {
   const {pathname} = useLocation();
   const eachYear = pathname.substr(6, 11);
   return (
-    <main style={{backgroundColor: 'white'}}>
+    <main style={{backgroundColor: 'var(--white)'}}>
       <Modal />
       <ShopHero />
+      <ShopBtn />
       <Wrapper className="page">
         <div className="section-center products">
-          <ShopBtn />
-          <div>
-            <ShopSort />
-            <ShopList eachYear={eachYear} />
-          </div>
+          <ShopSort />
+          <ShopList eachYear={eachYear} />
         </div>
       </Wrapper>
     </main>
@@ -26,14 +24,8 @@ const Shop = () => {
 
 const Wrapper = styled.div`
   .products {
-    display: grid;
-    gap: 3rem 1.5rem;
-    margin: 4rem auto;
-  }
-  @media (min-width: 768px) {
-    .products {
-      grid-template-columns: 200px 1fr;
-    }
+    padding-top: 2.5rem;
+    padding-bottom: clamp(4rem, 10vw, 8rem);
   }
 `;
 export default Shop;

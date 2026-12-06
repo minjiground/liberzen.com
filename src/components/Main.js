@@ -7,44 +7,59 @@ import { MainProduct } from ".";
 const FeaturedProducts = () => {
   return (
     <Wrapper className="section">
-      <div className="title">
-        <h2>Collections</h2>
-        <div className="underline"></div>
-        <div className="section-center featured">
+      <div className="section-center">
+        <header className="head">
+          <div>
+            <span className="eyebrow">Collections</span>
+            <h2>Seasons of Liberzen</h2>
+          </div>
+          <Link to="/shop/2025" className="link-line">
+            All Collections
+          </Link>
+        </header>
+        <div className="featured">
           {clothes
-            .map((item) => {
-              return <MainProduct key={item.id} {...item} />;
+            .map((item, index) => {
+              return <MainProduct key={item.id} index={index} {...item} />;
             })
             .slice(0, 3)}
         </div>
       </div>
-      <Link to="/shop/2025" className="btn">
-        All Collections
-      </Link>
     </Wrapper>
   );
 };
 
 const Wrapper = styled.section`
-  background: #fafafa;
-  color: black;
-  .featured {
-    margin: 4rem auto;
-    display: grid;
-    gap: 2.5rem;
-    img {
-      height: 225px;
+  background: var(--white);
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: clamp(2.5rem, 6vw, 5rem);
+    h2 {
+      margin: 1rem 0 0;
     }
   }
-  .btn {
-    display: block;
-    width: 180px;
-    margin: 0 auto;
-    text-align: center;
+  .featured {
+    display: grid;
+    gap: 3rem 1.5rem;
   }
-  @media (min-width: 576px) {
+  @media (min-width: 768px) {
     .featured {
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: repeat(12, 1fr);
+      align-items: start;
+      article:nth-child(1) {
+        grid-column: 1 / span 6;
+      }
+      article:nth-child(2) {
+        grid-column: 8 / span 5;
+        margin-top: 8rem;
+      }
+      article:nth-child(3) {
+        grid-column: 4 / span 5;
+        margin-top: 4rem;
+      }
     }
   }
 `;

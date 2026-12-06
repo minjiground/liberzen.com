@@ -1,107 +1,66 @@
 import React from 'react';
-import {BsFillGridFill, BsList} from 'react-icons/bs';
 import styled from 'styled-components';
 import {useGlobalContext} from '../context/AppContext';
-// import {getTotalNumber} from '../utils/helper';
 
 const ShopSort = () => {
-  const { loading, controlListView, controlGridView, grid_view} =
+  const {loading, controlListView, controlGridView, grid_view} =
     useGlobalContext();
-
-  // let totalProduct =
-  //   clothes &&
-  //   clothes.map((item) => {
-  //     return item.img && item.img.length;
-  //   });
 
   return (
     <Wrapper>
       {!loading && (
-        <>
-          <div className="btn-container">
-            <button
-              onClick={controlGridView}
-              type="button"
-              className={`${grid_view ? 'active' : null}`}
-            >
-              <BsFillGridFill />
-            </button>
-            <button
-              onClick={controlListView}
-              className={`${!grid_view ? 'active' : null}`}
-              type="button"
-            >
-              <BsList />
-            </button>
-          </div>
-          <p> </p>
-          <hr />
-        </>
+        <div className="btn-container">
+          <span className="eyebrow">View</span>
+          <button
+            onClick={controlGridView}
+            type="button"
+            className={`${grid_view ? 'active' : ''}`}
+          >
+            Grid
+          </button>
+          <button
+            onClick={controlListView}
+            className={`${!grid_view ? 'active' : ''}`}
+            type="button"
+          >
+            Large
+          </button>
+        </div>
       )}
     </Wrapper>
   );
 };
 
 const Wrapper = styled.section`
-  display: grid;
-  grid-template-columns: auto auto 1fr auto;
-  align-items: center;
+  display: flex;
+  justify-content: flex-end;
   margin-bottom: 2rem;
-  column-gap: 2rem;
-  @media (max-width: 576px) {
-    display: grid;
-    grid-template-columns: 1fr;
-    row-gap: 0.75rem;
-    .btn-container {
-      width: 50px;
-    }
-    label {
-      display: inline-block;
-      margin-right: 0.5rem;
-    }
-  }
-  @media (min-width: 768px) {
-    column-gap: 2rem;
-  }
-  p {
-    text-transform: capitalize;
-    margin-bottom: 0;
-  }
+  min-height: 1.5rem;
 
   .btn-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
     button {
       background: transparent;
-      border: 1px solid var(--clr-black);
-      color: black;
-      width: 1.5rem;
-      border-radius: var(--radius);
-      height: 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: none;
+      padding: 0 0 0.2rem;
+      border-bottom: 1px solid transparent;
+      font-size: 0.6875rem;
+      font-weight: 400;
+      letter-spacing: var(--tracking);
+      text-transform: uppercase;
+      color: var(--stone);
       cursor: pointer;
-      svg {
-        font-size: 1rem;
+      transition: color 0.3s;
+      &:hover {
+        color: var(--ink);
       }
     }
     .active {
-      background: var(--clr-black);
-      color: white;
+      color: var(--ink);
+      border-bottom-color: var(--ink);
     }
-  }
-
-  .sort-input {
-    border-color: transparent;
-    font-size: 1rem;
-    text-transform: capitalize;
-    padding: 0.25rem 0.5rem;
-  }
-  label {
-    font-size: 1rem;
-    text-transform: capitalize;
   }
 `;
 

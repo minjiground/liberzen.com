@@ -1,7 +1,6 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import styled from 'styled-components';
 import {useGlobalContext} from '../context/AppContext';
-import {IoMdClose} from 'react-icons/io';
 
 const Modal = () => {
   const {isModalOpen, closeModal, monthData, showPhoto, handleClick} =
@@ -10,19 +9,33 @@ const Modal = () => {
     return item.id === showPhoto.id;
   });
 
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const onKey = (e) => e.key === 'Escape' && closeModal();
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+    // eslint-disable-next-line
+  }, [isModalOpen]);
+
   return (
     <Wrapper onClick={handleClick}>
       {monthData && (
-        <div className={`modal ${isModalOpen && 'openModal'}`}>
+        <div className={`modal ${isModalOpen ? 'openModal' : ''}`}>
+          <button onClick={closeModal} className="close-btn" type="button">
+            Close
+          </button>
           <div className="box">
-            <img
-              className="modal-image"
-              src={currentImage ? currentImage.url : ''}
-              alt="name"
-            />
-            <button onClick={closeModal} className="close-btn">
-              <IoMdClose />
-            </button>
+            {currentImage && (
+              <img
+                className="modal-image"
+                src={currentImage.url}
+                alt={currentImage.name}
+              />
+            )}
           </div>
         </div>
       )}
@@ -31,59 +44,43 @@ const Modal = () => {
 };
 const Wrapper = styled.div`
   .modal {
-    background-color: #000000ce;
     position: fixed;
-    top: 0;
-    left: 0;
-    z-index: -1;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 4.5rem var(--gutter) 2rem;
+    background: rgba(246, 244, 239, 0.97);
+    opacity: 0;
     visibility: hidden;
-    width: 100%;
-    height: 100%;
+    transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease);
   }
   .openModal {
-    z-index: 999;
+    opacity: 1;
     visibility: visible;
   }
   .box {
-    margin: 8rem auto 0 auto;
-    max-width: 80vw;
-    position: relative;
-    .modal-image {
-      width: 100%;
-    }
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .modal-image {
+    max-width: 100%;
+    max-height: calc(100vh - 7rem);
+    object-fit: contain;
   }
   .close-btn {
     position: absolute;
-    width: 2rem;
-    height: 2rem;
-    right: 0px;
-    background-color: white;
+    top: 1.75rem;
+    right: var(--gutter);
+    background: transparent;
     border: none;
-    border-radius: 4px;
-    font-size: 2rem;
+    color: var(--ink);
     cursor: pointer;
-    color: black;
-    transition: all 300ms linear;
-    &:hover {
-      font-weight: bold;
-      color: white;
-      background-color: black;
-      transform: scale(1.04);
-    }
-  }
-  @media (min-width: 776px) {
-    .box {
-      margin-top: 2rem;
-      width: 55vw;
-      height: 50vh;
-    }
-  }
-  @media (min-width: 1256px) {
-    .box {
-      margin-top: 1rem;
-      width: 35vw;
-      height: 50vh;
-    }
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: var(--tracking);
+    text-transform: uppercase;
   }
 `;
 

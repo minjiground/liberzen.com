@@ -1,11 +1,13 @@
 import React from 'react';
-import { Label, Main, Video} from '../components';
+import { Instagram, Label, Main, Manifesto, Video} from '../components';
 
 const Home = () => {
   return (
     <>
       <Video />
+      <Manifesto />
       <Main />
+      <Instagram />
       <Label />
     </>
   );

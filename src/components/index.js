@@ -13,6 +13,8 @@ import ShopHero from './ShopHero';
 import ShopSort from './ShopSort';
 import Video from './Video';
 import Loader from './Loader';
+import Manifesto from './Manifesto';
+import Instagram from './Instagram';
 
 export {
   Footer,
@@ -23,6 +25,8 @@ export {
   Sidebar,
   Company,
   Loader,
+  Manifesto,
+  Instagram,
   MainProduct,
   ShopList,
   ShopHero,

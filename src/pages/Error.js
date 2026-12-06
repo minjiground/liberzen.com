@@ -5,7 +5,8 @@ const Error = () => {
   return (
     <Wrapper className="page-100">
       <section>
-        <h3>Sorry, the page you tried cannot be found</h3>
+        <span className="eyebrow">404</span>
+        <h3>The page you are looking for cannot be found.</h3>
         <Link to="/" className="btn">
           back home
         </Link>
@@ -15,17 +16,15 @@ const Error = () => {
 };
 
 const Wrapper = styled.main`
-  background: #f4f3ee;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  h1 {
-    font-size: 10rem;
-  }
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
   h3 {
-    text-transform: none;
-    margin-bottom: 2rem;
+    margin: 1.5rem auto 2.5rem;
+    max-width: 20ch;
   }
 `;
 

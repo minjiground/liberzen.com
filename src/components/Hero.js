@@ -5,111 +5,132 @@ import fasion2 from '../assets/fashion2.jpg';
 
 const Hero = () => {
   return (
-    <Wrapper className="section-center">
-      <article className="content">
-      </article>
-      <article className="img-container">
-        <img src={fasion1} alt="nice table" className="main-img" />
-        <img src={fasion2} alt="person working" className="accent-img" />
-      </article>
+    <Wrapper className="section">
+      <div className="section-center grid">
+        <header className="title-block">
+          <span className="eyebrow">Our Story</span>
+          <h2>
+            <span>Cut, stitched and refined —</span>
+            <span>
+              <em>the Liberzen way.</em>
+            </span>
+          </h2>
+        </header>
+        <blockquote className="manifesto kr">
+          <p className="lead">
+            어떤 디자인, 어떤 패턴, 어떤 원단이든
+            <br />
+            리버젠식으로 <strong>자르고, 박고, 다듬습니다.</strong>
+          </p>
+          <p className="sub">
+            유행을 좇기보다 오래 곁에 두고 입을 수 있는 옷,
+            <br />
+            입는 사람마다의 <strong>다움</strong>이 드러나는 옷을 만듭니다.
+          </p>
+          <cite className="eyebrow">— Liberzen</cite>
+        </blockquote>
+        <figure className="main-img">
+          <img src={fasion1} alt="Liberzen look on a country road" />
+        </figure>
+        <figure className="accent-img">
+          <img src={fasion2} alt="Liberzen coats in the city" />
+        </figure>
+      </div>
     </Wrapper>
   );
 };
 
 const Wrapper = styled.section`
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  margin-top: 50px;
-  color: black;
-  .img-container {
-    text-align: center;
+  background: var(--paper);
+  .grid {
+    display: grid;
+    gap: 3rem;
   }
-  .content {
-    margin-bottom: 3rem;
+  h2 {
+    margin: 1.5rem 0 0;
+    font-size: clamp(1.25rem, 7vw, 4rem);
+    span {
+      display: block;
+      white-space: nowrap;
+    }
+    em {
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+  }
+
+  .manifesto {
+    position: relative;
+    margin: 0;
+    padding-left: 1.75rem;
+    border-left: 1px solid var(--accent);
+    word-break: keep-all;
+    strong {
+      font-weight: 400;
+      color: var(--ink);
+      background: linear-gradient(
+        transparent 62%,
+        rgba(163, 137, 106, 0.28) 62%
+      );
+    }
+    .lead {
+      font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+      line-height: 1.75;
+      color: var(--ink-soft);
+      margin-bottom: 1.75rem;
+    }
+    .sub {
+      font-size: clamp(0.95rem, 1.2vw, 1.0625rem);
+      line-height: 2;
+      color: var(--stone);
+      margin-bottom: 2rem;
+    }
+    cite {
+      font-style: normal;
+      color: var(--accent);
+    }
+  }
+
+  figure {
+    overflow: hidden;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .main-img {
-    width: 80%;
-    margin: 20px auto;
-    border-radius: 5px;
-    box-shadow: -1px -1px 62px -5px rgba(0, 0, 0, 0.75);
-    -webkit-box-shadow: -1px -1px 62px -5px rgba(0, 0, 0, 0.75);
-    -moz-box-shadow: -1px -1px 62px -5px rgba(0, 0, 0, 0.75);
+    aspect-ratio: 4 / 5;
   }
   .accent-img {
-    display: none;
-    width: 150px;
-    transform: translate(-50%, -20%);
-    box-shadow: -22px 13px 62px -9px rgba(0, 0, 0, 0.75);
-    -webkit-box-shadow: -22px 13px 62px -9px rgba(0, 0, 0, 0.75);
-    -moz-box-shadow: -22px 13px 62px -9px rgba(0, 0, 0, 0.75);
+    aspect-ratio: 5 / 4;
   }
-
-  .underline {
-    width: 8rem;
-    height: 0.25rem;
-    margin-bottom: 1.25rem;
-    background: black;
-  }
-  h1 {
-    font-size: 30px;
-  }
-
-  p {
-    line-height: 2;
-    max-width: 45em;
-    margin-bottom: 2rem;
-    color: black;
-    font-size: 1.2rem;
-  }
-  strong {
-    font-size: 1.5rem;
+  @media (max-width: 575px) {
+    .manifesto br {
+      display: none;
+    }
   }
   @media (min-width: 992px) {
-    height: calc(100vh - 5rem);
-    grid-template-columns: 1fr 1fr;
-    gap: 8rem;
-    h1 {
-      margin-bottom: 2rem;
-      font-size: 50px;
+    .grid {
+      grid-template-columns: repeat(12, 1fr);
+      align-items: start;
+      row-gap: 4rem;
     }
-    p {
-      font-size: 1.25rem;
+    .title-block {
+      grid-column: 1 / -1;
     }
-    .hero-btn {
-      padding: 0.75rem 1.5rem;
-      font-size: 1rem;
-    }
-    .img-container {
-      display: block;
-      position: relative;
+    .manifesto {
+      grid-column: 1 / span 6;
+      grid-row: 2;
+      align-self: center;
     }
     .main-img {
-      width: 100%;
-      height: 550px;
-      position: relative;
-      border-radius: var(--radius);
-      display: block;
-      object-fit: cover;
+      grid-column: 8 / span 5;
+      grid-row: 2 / span 2;
     }
     .accent-img {
-      display: block;
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 250px;
-      transform: translateX(-50%);
-      border-radius: var(—radius);
-    }
-    .img-container::before {
-      content: '';
-      position: absolute;
-      width: 10%;
-      height: 80%;
-      background: black;
-      bottom: 0%;
-      left: -8%;
-      border-radius: var(—radius);
+      grid-column: 2 / span 4;
+      grid-row: 3;
     }
   }
 `;

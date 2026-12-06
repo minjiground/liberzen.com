@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {useEffect} from 'react';
-import {FaArrowUp} from 'react-icons/fa';
+import {HiArrowUp} from 'react-icons/hi';
 import {useLocation} from 'react-router';
 import styled from 'styled-components';
 import {useGlobalContext} from '../context/AppContext';
@@ -31,10 +31,11 @@ const SideBtn = () => {
   return (
     <Btn>
       <button
+        aria-label="Back to top"
         onClick={handleScrollTop}
         className={active ? 'arrowup active' : 'arrowup'}
       >
-        <FaArrowUp />
+        <HiArrowUp />
       </button>
     </Btn>
   );
@@ -43,30 +44,31 @@ const SideBtn = () => {
 const Btn = styled.div`
   .arrowup {
     position: fixed;
-    bottom: 0;
-    right: 0;
-    margin: 20px;
-    padding-top: 5px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: black;
-    transition: all 300ms linear;
-    font-size: 30px;
-    font-weight: bold;
-    color: white;
-    z-index: 100;
-    border: transparent;
-    text-align: center;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-size: 0.75rem;
+    cursor: pointer;
+    z-index: 90;
     pointer-events: none;
     opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease),
+      background 0.3s, color 0.3s;
     &:hover {
-      background-color: white;
-      color: black;
+      background: var(--ink);
+      color: var(--paper);
     }
   }
   .arrowup.active {
     opacity: 1;
+    transform: none;
     pointer-events: auto;
   }
 `;

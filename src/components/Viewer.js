@@ -1,27 +1,34 @@
 import React from 'react';
 import styled from 'styled-components';
 
-const Viewer = ({clothes, openModal, name = null}) => {
+const Viewer = ({clothes, openModal, name = ''}) => {
   return (
     <Wrapper>
       {clothes &&
         clothes.map((item) => {
           const {id, img, month} = item;
           return (
-            <main key={id} className={`main-container ${name}`}>
-              {img &&
-                img.map((image, index) => {
-                  const {id, url, name} = image;
-                  return (
-                    <img
-                      onClick={() => openModal(id, index, month)}
-                      key={id}
-                      src={url}
-                      alt={name}
-                    />
-                  );
-                })}
-            </main>
+            <section key={id} className={`main-container ${name}`}>
+              <h5 className="month eyebrow">
+                Month {String(month).padStart(2, '0')}
+              </h5>
+              <div className="images">
+                {img &&
+                  img.map((image, index) => {
+                    const {id, url, name} = image;
+                    return (
+                      <button
+                        type="button"
+                        className="frame"
+                        onClick={() => openModal(id, index, month)}
+                        key={id}
+                      >
+                        <img src={url} alt={name} loading="lazy" />
+                      </button>
+                    );
+                  })}
+              </div>
+            </section>
           );
         })}
     </Wrapper>
@@ -30,48 +37,47 @@ const Viewer = ({clothes, openModal, name = null}) => {
 
 const Wrapper = styled.section`
   .main-container {
-    border-bottom: 1px dotted black;
-    padding-bottom: 2rem;
-    padding-top: 1rem;
-    color: black;
-    text-align: center;
+    margin-bottom: clamp(3rem, 7vw, 5rem);
   }
-  .point-container {
-    &:nth-child(3n + 1) {
-      text-align: left;
-    }
-    &:nth-child(3n + 2) {
-      text-align: right;
-    }
-    &:nth-child(3n) {
-      text-align: center;
-    }
+  .month {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-sans);
   }
-
+  .images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .frame {
+    display: block;
+    padding: 0;
+    border: none;
+    cursor: zoom-in;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: var(--paper-deep);
+  }
   img {
-    background-color: black;
-    width: 90px;
-    border-radius: 5px;
-    margin: 0.5rem;
-    box-shadow: 2px 4px 7px -2px rgba(66, 62, 62, 0.75);
-    -webkit-box-shadow: 2px 4px 7px -2px rgba(66, 62, 62, 0.75);
-    -moz-box-shadow: 2px 4px 7px -2px rgba(66, 62, 62, 0.75);
-    transition: all 300ms linear;
-    &:hover {
-      transform: scale(0.95);
-      cursor: pointer;
-    }
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease), opacity 0.4s;
+  }
+  .frame:hover img {
+    transform: scale(1.04);
   }
 
   @media (min-width: 768px) {
-    img {
-      width: 250px;
-      margin: 1rem;
+    .images {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
     }
   }
   @media (min-width: 1170px) {
-    .products-container {
-      grid-template-columns: repeat(3, 1fr);
+    .images {
+      grid-template-columns: repeat(4, 1fr);
     }
   }
 `;

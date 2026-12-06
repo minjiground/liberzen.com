@@ -50,3 +50,18 @@ export const chormeSVG =
   "https://upload.wikimedia.org/wikipedia/commons/a/a5/Google_Chrome_icon_%28September_2014%29.svg";
 export const edgeSVG =
   "https://upload.wikimedia.org/wikipedia/ko/9/98/Microsoft_Edge_logo_%282019%29.svg";
+
+// 홈 인스타그램 캐러셀에 표시할 게시물 URL (최신순, 5개 내외)
+// 예: "https://www.instagram.com/p/XXXXXXXXXXX/"
+export const instagramPosts = [
+  "https://www.instagram.com/p/DIV64r7po3h/", // 고정
+  "https://www.instagram.com/p/DIDYQv3J4u1/", // 고정
+  "https://www.instagram.com/p/DgUKu1Yp_-e/",
+  "https://www.instagram.com/p/DgUKjXTGGN9/",
+  "https://www.instagram.com/p/DgUKJs0JRIa/",
+  "https://www.instagram.com/p/DgUJ2snmC_-/",
+  "https://www.instagram.com/p/DgTiUQak3Cm/",
+  "https://www.instagram.com/p/DgTiCe9E-1y/",
+  "https://www.instagram.com/p/DgTh3b7k4Lj/",
+  "https://www.instagram.com/p/DgThU4WzicR/",
+];

@@ -10,20 +10,27 @@ const GridView = () => {
         clothes.map((item) => {
           const {id, img, month} = item;
           return (
-            <main className="main-container" key={id}>
-              {img &&
-                img.map((image, index) => {
-                  const {id, name, url} = image;
-                  return (
-                    <img
-                      onClick={() => openModal(id, index, month)}
-                      key={id}
-                      src={url}
-                      alt={name}
-                    />
-                  );
-                })}
-            </main>
+            <section className="main-container" key={id}>
+              <h5 className="month eyebrow">
+                Month {String(month).padStart(2, '0')}
+              </h5>
+              <div className="images">
+                {img &&
+                  img.map((image, index) => {
+                    const {id, name, url} = image;
+                    return (
+                      <button
+                        type="button"
+                        className="frame"
+                        onClick={() => openModal(id, index, month)}
+                        key={id}
+                      >
+                        <img src={url} alt={name} loading="lazy" />
+                      </button>
+                    );
+                  })}
+              </div>
+            </section>
           );
         })}
     </Wrapper>
@@ -32,37 +39,36 @@ const GridView = () => {
 
 const Wrapper = styled.section`
   .main-container {
-    border-bottom: 1px dotted black;
-    padding-bottom: 2rem;
-    padding-top: 1rem;
-    color: black;
-    text-align: center;
+    margin-bottom: clamp(3rem, 7vw, 5rem);
+  }
+  .month {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-sans);
+  }
+  .images {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .frame {
+    display: block;
+    padding: 0;
+    border: none;
+    cursor: zoom-in;
+    background: var(--paper-deep);
   }
   img {
-    width: 300px;
-    height: 100%;
-    border-radius: 5px;
-    margin: 0.7rem;
-    box-shadow: 2px 4px 7px -2px rgba(66, 62, 62, 0.75);
-    -webkit-box-shadow: 2px 4px 7px -2px rgba(66, 62, 62, 0.75);
-    -moz-box-shadow: 2px 4px 7px -2px rgba(66, 62, 62, 0.75);
-    transition: all 300ms linear;
-    &:hover {
-      transform: scale(0.95);
-      cursor: pointer;
-    }
+    width: 100%;
+    height: auto;
   }
 
   @media (min-width: 768px) {
-    .main-container {
-      text-align: left;
+    .images {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      align-items: start;
     }
-    img {
-      width: 200px;
-      height: 250px;
-    }
-  }
-  @media (min-width: 1170px) {
   }
 `;
 
