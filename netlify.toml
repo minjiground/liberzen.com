@@ -6,6 +6,19 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# liberzen.kr → www.liberzen.com 통합 (검색엔진 중복 방지를 위해 301)
+[[redirects]]
+  from = "https://liberzen.kr/*"
+  to = "https://www.liberzen.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.liberzen.kr/*"
+  to = "https://www.liberzen.com/:splat"
+  status = 301
+  force = true
+
 # SPA 라우팅: 실제 파일/함수가 없는 경로는 index.html로
 [[redirects]]
   from = "/*"
