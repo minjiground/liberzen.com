@@ -3,7 +3,8 @@ import { Link } from 'react-router';
 import styled from 'styled-components';
 import { VscUnmute, VscMute } from 'react-icons/vsc';
 import HeroVideo from '../assets/liberzen.mp4';
-import HeroPoster from '../assets/liberzen-poster.jpg';
+// public/에 두고 index.html에서 preload (LCP 개선)
+const HeroPoster = '/hero-poster.jpg';
 
 const Video = () => {
   const videoRef = useRef(null);
