@@ -1,35 +1,25 @@
-import React from 'react';
 import styled from 'styled-components';
-import {FaBars} from 'react-icons/fa';
-import {useGlobalContext} from '../context/AppContext';
+import { FaBars } from 'react-icons/fa';
+import { Link } from 'react-router';
 import NavList from './NavList';
-import {Link} from 'react-router-dom';
-import DropBanner from './DropBanner';
 
-const Navbar = () => {
-  const {openSidebar} = useGlobalContext();
-
-  return (
-    <>
-      <NavContainer>
-        <div className="nav-center">
-          <div className="nav-header">
-            <Link to="/">
-              <h3>LIBERZEN</h3>
-            </Link>
-            <button type="button" className="nav-toggle" onClick={openSidebar}>
-              <FaBars />
-            </button>
-          </div>
-          <ul className="nav-links">
-            <NavList />
-          </ul>
-        </div>
-      </NavContainer>
-      <DropBanner />
-    </>
-  );
-};
+const Navbar = ({ onOpenSidebar }) => (
+  <NavContainer>
+    <div className="nav-center">
+      <div className="nav-header">
+        <Link to="/">
+          <span className="brand">LIBERZEN</span>
+        </Link>
+        <button type="button" className="nav-toggle" onClick={onOpenSidebar} aria-label="메뉴 열기">
+          <FaBars />
+        </button>
+      </div>
+      <ul className="nav-links">
+        <NavList />
+      </ul>
+    </div>
+  </NavContainer>
+);
 
 const NavContainer = styled.nav`
   height: 5rem;
@@ -47,12 +37,12 @@ const NavContainer = styled.nav`
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    h3 {
-      color: white;
-      letter-spacing: 0.4rem;
-      margin: 0;
-    }
+  }
+  .brand {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 0.4rem;
   }
   .nav-toggle {
     background: transparent;
@@ -66,8 +56,10 @@ const NavContainer = styled.nav`
   .nav-links {
     display: none;
   }
-  .cart-btn-wrapper {
-    display: none;
+  @media (min-width: 800px) {
+    .brand {
+      font-size: 2rem;
+    }
   }
   @media (min-width: 992px) {
     .nav-toggle {
@@ -77,12 +69,6 @@ const NavContainer = styled.nav`
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
-    }
-    .nav-header {
-      img {
-        width: 200px;
-        height: 2.7rem;
-      }
     }
     .nav-links {
       display: flex;
@@ -101,15 +87,11 @@ const NavContainer = styled.nav`
         letter-spacing: var(--spacing);
         padding: 0.5rem;
       }
-    }
-    .cart-btn-wrapper {
-      display: grid;
+      .active {
+        border-bottom-color: white;
+      }
     }
   }
 `;
 
 export default Navbar;
-
-// button.addEventListener('click', () => {
-//   rabbit.scrollIntoView({behavior:"smooth", block: "center", inline: "center"});
-// })

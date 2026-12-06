@@ -1,5 +1,5 @@
-import React from "react";
 import styled from "styled-components";
+import { CONTACT, SOCIAL } from "../config/site";
 import { FaFacebookSquare, FaInstagram, FaRegBuilding } from "react-icons/fa";
 import { HiOutlineMailOpen } from "react-icons/hi";
 import { BsPhone } from "react-icons/bs";
@@ -8,6 +8,7 @@ import { BiTimeFive } from "react-icons/bi";
 const Contact = () => {
   return (
     <Wrapper>
+      <title>Contact | LIBERZEN</title>
       <div className="connect">
         <div className="video-banner">
           <div className="section-title">
@@ -17,35 +18,31 @@ const Contact = () => {
           <div className="contact-info-box">
             <p className="contact-info">
               <HiOutlineMailOpen className="contact-icon" />
-              <span className="contact-span">liberzen01@hotmail.com</span>
+              <span className="contact-span">
+                <a className="contact-link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              </span>
             </p>
             <p className="contact-info">
               <BsPhone className="contact-icon" />
-              <span className="contact-span">02-2254-2362</span>
+              <span className="contact-span">
+                <a className="contact-link" href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a>
+              </span>
             </p>
             <p className="contact-info">
               <FaRegBuilding className="contact-icon" />
-              <span className="contact-span">서울 신당동 승부빌딩</span>
+              <span className="contact-span">{CONTACT.address}</span>
             </p>
             <p className="contact-info">
               <BiTimeFive className="contact-icon" />
-              <span className="contact-span">월 - 금 : 11 AM - 5 PM</span>
+              <span className="contact-span">{CONTACT.hours}</span>
             </p>
           </div>
           <div className="contact-footer">
             <h5>
-              <a
-                rel="noopener noreferrer"
-                target="_blank"
-                href="https://www.facebook.com/Liberzen/?ref=nf&hc_ref=ARSUhTBLxKht4m1rAoNEy8wIGe0d_vvtd99aVgyJ31CY6nDFRfsuJOipFv39oN8aEP0&__tn__=%3C-R"
-              >
+              <a rel="noopener noreferrer" target="_blank" href={SOCIAL.facebook} aria-label="리버젠 페이스북">
                 <FaFacebookSquare className="navbar-info_icon facebook" />
               </a>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://www.instagram.com/liberzen/"
-              >
+              <a target="_blank" rel="noopener noreferrer" href={SOCIAL.instagram} aria-label="리버젠 인스타그램">
                 <FaInstagram className="navbar-info_icon insta" />
               </a>
             </h5>
@@ -106,7 +103,10 @@ const Wrapper = styled.main`
     text-transform: none;
     line-height: 1.25;
   }
-  a {
+  .contact-link {
+    color: inherit;
+  }
+  .contact-footer a {
     margin: 5px;
     font-size: 2.3rem;
     color: black;

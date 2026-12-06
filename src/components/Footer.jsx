@@ -1,6 +1,6 @@
-import React from 'react';
 import styled from 'styled-components';
-import {FaFacebookSquare, FaInstagram} from 'react-icons/fa';
+import { FaFacebookSquare, FaInstagram } from 'react-icons/fa';
+import { SOCIAL } from '../config/site';
 
 const Footer = () => {
   return (
@@ -8,22 +8,14 @@ const Footer = () => {
       <div>
         &copy; {new Date().getFullYear()}
         <span> LIBERZEN</span>
-        <h5>
-          <a
-            rel="noopener noreferrer"
-            target="_blank"
-            href="https://www.facebook.com/Liberzen/?ref=nf&hc_ref=ARSUhTBLxKht4m1rAoNEy8wIGe0d_vvtd99aVgyJ31CY6nDFRfsuJOipFv39oN8aEP0&__tn__=%3C-R"
-          >
+        <div className="social">
+          <a rel="noopener noreferrer" target="_blank" href={SOCIAL.facebook} aria-label="리버젠 페이스북">
             <FaFacebookSquare className="navbar-info_icon facebook" />
           </a>
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://www.instagram.com/liberzen/"
-          >
+          <a target="_blank" rel="noopener noreferrer" href={SOCIAL.instagram} aria-label="리버젠 인스타그램">
             <FaInstagram className="navbar-info_icon insta" />
           </a>
-        </h5>
+        </div>
       </div>
     </Wrapper>
   );
@@ -47,16 +39,13 @@ const Wrapper = styled.footer`
     font-weight: bold;
     letter-spacing: 0.3rem;
   }
-  h5 {
-    color: var(--clr-white);
+  .social {
     margin: 1rem;
-    font-weight: 400;
-    text-transform: none;
-    line-height: 1.25;
+    font-size: 1rem;
   }
   a {
     margin: 5px;
-    font-size: 1.5 rem;
+    font-size: 1.5rem;
     color: white;
     &:hover .facebook,
     &:hover .insta {
