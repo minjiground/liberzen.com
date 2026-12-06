@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import handler, { toMonths } from './collection.mjs';
+import handler, { toMonths } from './functions/collection.mjs';
 
 const call = (year) => handler(new Request(`https://x/api/collection/${year}`), { params: { year } });
 
